@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
-PREFIX = os.getenv("COMMAND_PREFIX", "!")
+PREFIX = os.getenv("COMMAND_PREFIX") or os.getenv("PREFIX", "!")
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -25,5 +25,6 @@ async def setup_hook():
     await bot.load_extension("commands.help")
     await bot.load_extension("commands.ping")
     await bot.load_extension("tasks.auto_lotto")
+    await bot.tree.sync()
 
 bot.run(TOKEN)

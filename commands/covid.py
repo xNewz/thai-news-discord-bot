@@ -2,7 +2,9 @@
 import discord
 import json
 import aiohttp
+from datetime import datetime
 from discord.ext import commands
+from zoneinfo import ZoneInfo
 
 
 class Covid(commands.Cog):
@@ -14,17 +16,24 @@ class Covid(commands.Cog):
             async with session.get(url) as response:
                 return await response.text()
 
-    @commands.command()
+    @commands.hybrid_command(name="covid", description="ดูสถานการณ์ COVID-19 ในประเทศไทย")
     async def covid(self, ctx):
         try:
             raw = await self.get_data_url(
                 "https://disease.sh/v3/covid-19/countries/thailand"
             )
             data = json.loads(raw)
+            updated_at = datetime.fromtimestamp(
+                data["updated"] / 1000, tz=ZoneInfo("Asia/Bangkok")
+            )
+            updated_text = updated_at.strftime("%d/%m/%Y เวลา %H:%M น.")
 
             e = discord.Embed(
                 title="สถานการณ์ COVID-19 ในประเทศไทย",
-                description="ข้อมูลจาก [disease.sh](https://disease.sh)",
+                description=(
+                    f"ข้อมูล ณ วันที่ **{updated_text}**\n"
+                    "ข้อมูลจาก [disease.sh](https://disease.sh)"
+                ),
                 color=0x008080,
             )
 
