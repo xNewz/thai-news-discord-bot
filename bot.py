@@ -20,6 +20,7 @@ async def on_ready():
 @bot.event
 async def setup_hook():
     await bot.load_extension("commands.covid")
+    await bot.load_extension("commands.pm25")
     await bot.load_extension("commands.lotto")
     await bot.load_extension("commands.check_lotto")
     await bot.load_extension("commands.help")
